@@ -1,51 +1,27 @@
 import { CardComponent } from "@/components/CardProductComponent";
-import { addToCart, CartItem } from "@/lib/features/cartSlice/cartSlice";
-import React from "react";
-import { useDispatch } from "react-redux";
+import { CartItem } from "@/lib/features/cartSlice/cartSlice";
 
 export default function ProductPage() {
-  const items: CartItem[] = [
-    {
-      id: 1,
-      name: "iPhone 15",
-      image:
-        "https://khmersamnang.com/wp-content/uploads/2024/06/15plus-pink.png",
-      price: 999,
-      quantity: 10,
-    },
-    {
-      id: 2,
-      name: "Samsung Galaxy S25",
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT345KMEfPhNU0IGt-U9KGS8ha4ZJSo-E6ixg&s",
-      price: 899,
-      quantity: 10,
-    },
-    {
-      id: 3,
-      name: "MacBook Air M4",
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCjDBh58fituhE2r-tX5NUMDCZaCxDqF9uiA&s",
-      price: 1299,
-      quantity: 10,
-    },
-    {
-      id: 4,
-      name: "ROG Ally X",
-      image:
-        "https://dlcdnwebimgs.asus.com/files/media/C03ED571-0D4B-47B3-90B0-BEF72BB26C05/v2/images/large/1x/nr2501_multi_games.png",
-      price: 799,
-      quantity: 10,
-    },
-  ];
+    const items: CartItem[] = [
+        {
+            id: 1,
+            name: "Premium Product 1",
+            image: "https://i.guim.co.uk/img/media/f3216171dc1e8a86250e77d73255711ebcb8ea88/0_647_2768_2214/master/2768.jpg?width=465&dpr=1&s=none&crop=5%3A4",
+            price: 9999,
+            quantity: 100,
+        }
+    ];
 
-  return (
-    <div className="grid grid-cols-4 gap-5">
-      {items.map((item) => (
-        <div key={item.id}>
-          <CardComponent props={item} />
+    return (
+        <div className="container mx-auto p-6">
+            {/* Responsive Grid */}
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {items.map((item) => (
+                    <div key={item.id}>
+                        <CardComponent props={item} />
+                    </div>
+                ))}
+            </div>
         </div>
-      ))}
-    </div>
-  );
+    );
 }
