@@ -1,11 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 export const initializeValue = {
-    value:0
+    value: 0
 }
 
 export const countSlice = createSlice({
-    name:'count',   
+    name:'count',
     initialState:initializeValue,
     reducers:{
         increment : (state)=>{

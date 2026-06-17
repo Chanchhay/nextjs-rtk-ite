@@ -3,7 +3,8 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import StoreProvider from "./StoreProvider";
-import { Navbar } from "@/components/navbar1";
+import Navbar from "@/components/navbar1";
+import Footer from "@/components/Footer";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -39,12 +40,13 @@ export default function RootLayout({
                 inter.variable,
             )}
         >
-            <StoreProvider>
-                <body className="min-h-full flex flex-col">
+            <body className="min-h-full flex flex-col">
+                <StoreProvider>
                     <Navbar />
                     {children}
-                </body>
-            </StoreProvider>
+                    <Footer />
+                </StoreProvider>
+            </body>
         </html>
     );
 }

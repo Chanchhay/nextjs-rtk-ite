@@ -1,226 +1,66 @@
-"use client";
+import Link from "next/link";
 
-import { Menu } from "lucide-react";
-
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import {
-    NavigationMenu,
-    NavigationMenuContent,
-    NavigationMenuItem,
-    NavigationMenuLink,
-    NavigationMenuList,
-    NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
-import {
-    Sheet,
-    SheetContent,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from "@/components/ui/sheet";
-import { cn } from "@/lib/utils";
-import CartComponent from "./CartComponent";
-
-interface MenuItem {
-    title: string;
-    url: string;
-    description?: string;
-    icon?: React.ReactNode;
-    items?: MenuItem[];
-}
-
-interface Navbar1Props {
-    className?: string;
-    logo?: {
-        url: string;
-        src: string;
-        alt: string;
-        title: string;
-        className?: string;
-    };
-    menu?: MenuItem[];
-    auth?: {
-        login: {
-            title: string;
-            url: string;
-        };
-        signup: {
-            title: string;
-            url: string;
-        };
-    };
-}
-
-const Navbar = ({
-    logo = {
-        url: "https://www.shadcnblocks.com",
-        src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/shadcnblockscom-icon.svg",
-        alt: "logo",
-        title: "Shadcnblocks.com",
-    },
-    menu = [
-        { title: "Home", url: "/" },
-        {
-            title: "Products",
-            url: "/products",
-        },
-    ],
-    auth = {
-        login: { title: "Login", url: "#" },
-        signup: { title: "Sign up", url: "#" },
-    },
-    className,
-}: Navbar1Props) => {
+export default function Navbar() {
     return (
-        <section className={cn("py-4", className)}>
-            <div className="container">
-                {/* Desktop Menu */}
-                <nav className="hidden items-center justify-between lg:flex">
-                    <div className="flex items-center gap-6">
-                        {/* Logo */}
-
-                        <div className="flex items-center">
-                            <NavigationMenu>
-                                <NavigationMenuList>
-                                    {menu.map((item) => renderMenuItem(item))}
-                                </NavigationMenuList>
-                            </NavigationMenu>
+        <div className="top-0 py-1 lg:py-2 w-full bg-transparent lg:relative z-50 dark:bg-gray-900">
+            <nav className="z-10 sticky top-0 left-0 right-0 max-w-4xl xl:max-w-5xl mx-auto px-5 py-2.5 lg:border-none lg:py-4">
+                <div className="flex items-center justify-between">
+                    <button>
+                        <Link href={"/"}>
+                        <div className="flex items-center space-x-2">
+                            <h2 className="text-black dark:text-white font-bold text-2xl">
+                                Company
+                            </h2>
                         </div>
+                        </Link>
+                    </button>
+                    <div className="hidden lg:block">
+                        <ul className="flex space-x-10 text-base font-bold text-black/60 dark:text-white">
+                            <li className="hover:underline hover:underline-offset-4 hover:w-fit transition-all duration-100 ease-linear">
+                                <Link href="/">Home</Link>
+                            </li>
+                            <li className="hover:underline hover:underline-offset-4 hover:w-fit transition-all duration-100 ease-linear">
+                                <Link href="/products">Products</Link>
+                            </li>
+                            <li className="hover:underline hover:underline-offset-4 hover:w-fit transition-all duration-100 ease-linear">
+                                <Link href="/table">Product Table</Link>
+                            </li>
+                            <li className="hover:underline hover:underline-offset-4 hover:w-fit transition-all duration-100 ease-linear">
+                                <a href="#">Contact</a>
+                            </li>
+                        </ul>
                     </div>
-                    <div className="flex gap-2">
-                        <CartComponent />
+                    <div className="hidden lg:flex lg:items-center gap-x-2">
+                        <button className="flex items-center text-black dark:text-white justify-center px-6 py-2.5 font-semibold">
+                            Sign up
+                        </button>
+                        <button className="flex items-center justify-center rounded-md bg-[#4A3BFF] text-white px-6 py-2.5 font-semibold hover:shadow-lg hover:drop-shadow transition duration-200">
+                            Login
+                        </button>
                     </div>
-                </nav>
-
-                {/* Mobile Menu */}
-                <div className="block lg:hidden">
-                    <div className="flex items-center justify-between">
-                        {/* Logo */}
-                        <Sheet>
-                            <SheetTrigger asChild>
-                                <Button variant="outline" size="icon">
-                                    <Menu className="size-4" />
-                                </Button>
-                            </SheetTrigger>
-                            <SheetContent className="overflow-y-auto">
-                                <SheetHeader>
-                                    <SheetTitle></SheetTitle>
-                                </SheetHeader>
-                                <div className="flex flex-col gap-6 p-4">
-                                    <Accordion
-                                        type="single"
-                                        collapsible
-                                        className="flex w-full flex-col gap-4"
-                                    >
-                                        {menu.map((item) =>
-                                            renderMobileMenuItem(item),
-                                        )}
-                                    </Accordion>
-
-                                    <div className="flex flex-col gap-3">
-                                        <Button asChild variant="outline">
-                                            <a href={auth.login.url}>
-                                                {auth.login.title}
-                                            </a>
-                                        </Button>
-                                        <Button asChild>
-                                            <a href={auth.signup.url}>
-                                                {auth.signup.title}
-                                            </a>
-                                        </Button>
-                                    </div>
-                                </div>
-                            </SheetContent>
-                        </Sheet>
+                    <div className="flex items-center justify-center lg:hidden">
+                        <button className="focus:outline-none text-slate-200 dark:text-white">
+                            <svg
+                                stroke="currentColor"
+                                fill="currentColor"
+                                strokeWidth={0}
+                                viewBox="0 0 20 20"
+                                aria-hidden="true"
+                                className="text-2xl text-slate-800 dark:text-white focus:outline-none active:scale-110 active:text-red-500"
+                                height="1em"
+                                width="1em"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    fillRule="evenodd"
+                                    d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM9 15a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1z"
+                                    clipRule="evenodd"
+                                />
+                            </svg>
+                        </button>
                     </div>
                 </div>
-            </div>
-        </section>
+            </nav>
+        </div>
     );
-};
-
-const renderMenuItem = (item: MenuItem) => {
-    if (item.items) {
-        return (
-            <NavigationMenuItem key={item.title}>
-                <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
-                <NavigationMenuContent className="bg-popover text-popover-foreground">
-                    {item.items.map((subItem) => (
-                        <NavigationMenuLink
-                            asChild
-                            key={subItem.title}
-                            className="w-80"
-                        >
-                            <SubMenuLink item={subItem} />
-                        </NavigationMenuLink>
-                    ))}
-                </NavigationMenuContent>
-            </NavigationMenuItem>
-        );
-    }
-
-    return (
-        <NavigationMenuItem key={item.title}>
-            <NavigationMenuLink
-                href={item.url}
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
-            >
-                {item.title}
-            </NavigationMenuLink>
-        </NavigationMenuItem>
-    );
-};
-
-const renderMobileMenuItem = (item: MenuItem) => {
-    if (item.items) {
-        return (
-            <AccordionItem
-                key={item.title}
-                value={item.title}
-                className="border-b-0"
-            >
-                <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline">
-                    {item.title}
-                </AccordionTrigger>
-                <AccordionContent className="mt-2">
-                    {item.items.map((subItem) => (
-                        <SubMenuLink key={subItem.title} item={subItem} />
-                    ))}
-                </AccordionContent>
-            </AccordionItem>
-        );
-    }
-
-    return (
-        <a key={item.title} href={item.url} className="text-md font-semibold">
-            {item.title}
-        </a>
-    );
-};
-
-const SubMenuLink = ({ item }: { item: MenuItem }) => {
-    return (
-        <a
-            className="flex min-w-80 flex-row gap-4 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
-            href={item.url}
-        >
-            <div className="text-foreground">{item.icon}</div>
-            <div>
-                <div className="text-sm font-semibold">{item.title}</div>
-                {item.description && (
-                    <p className="text-sm leading-snug text-muted-foreground">
-                        {item.description}
-                    </p>
-                )}
-            </div>
-        </a>
-    );
-};
-
-export { Navbar };
+}
